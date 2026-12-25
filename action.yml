@@ -1,0 +1,22 @@
+name: Checkout Lint
+description: Check tracked Git paths for Windows naming hazards and case collisions
+author: Aryaveer Lohia
+branding:
+  icon: folder
+  color: blue
+inputs:
+  repo:
+    description: Path to a local repository
+    default: "."
+  revision:
+    description: Git tree or commit to scan
+    default: HEAD
+runs:
+  using: composite
+  steps:
+    - name: Inspect Git paths
+      shell: bash
+      env:
+        CHECKOUT_LINT_REPO: ${{ inputs.repo }}
+        CHECKOUT_LINT_REVISION: ${{ inputs.revision }}
+      run: node "$GITHUB_ACTION_PATH/cli.js" --repo="$CHECKOUT_LINT_REPO" --ref="$CHECKOUT_LINT_REVISION"

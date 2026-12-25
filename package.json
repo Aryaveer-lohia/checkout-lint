@@ -1,0 +1,16 @@
+{
+  "name": "@aryaveer-lohia/checkout-lint",
+  "version": "0.1.0",
+  "description": "Catch Git paths that break Windows or collide on case-insensitive filesystems, before checkout.",
+  "license": "MIT",
+  "type": "module",
+  "repository": "github:Aryaveer-lohia/checkout-lint",
+  "engines": { "node": ">=20" },
+  "bin": { "checkout-lint": "./cli.js" },
+  "exports": "./scan.js",
+  "files": ["cli.js", "scan.js"],
+  "scripts": {
+    "test": "node --test",
+    "check": "node cli.js"
+  }
+}
